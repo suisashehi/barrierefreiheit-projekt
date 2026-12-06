@@ -1,0 +1,1075 @@
+@import 'tailwindcss';
+
+/*
+  Zwei Welten in einem Projekt:
+  1. Die Hauptseite "Punkto": Design-System aus UI UX Pro Max (design-system/punkto/MASTER.md).
+     Muster "Scroll-Storytelling", Stil Editorial mit klaren Kanten, Farben Tinte und Gold.
+     Die Idee dahinter: Licht. Barrieren machen eine Seite dunkel und eng. Barrierefreiheit macht sie hell.
+     Darum ist Gold bei uns kein Schmuck, sondern Licht: Fokus-Ring, Lichtkegel, Wellen.
+  2. Das Kino-Labor (Vorher und Nachher): ein dunkles Kino bei Nacht.
+  Jede Textfarbe hat mindestens 7:1 Kontrast (WCAG 1.4.6, AAA). Geprüft mit tools/kontrast.mjs.
+*/
+@theme {
+	/*
+	  Plus Jakarta Sans: Text und Bedienung. Offen, klar, große x-Höhe, gut lesbar auch klein.
+	  JetBrains Mono: Code, Zahlen und Kürzel. 0 und O, 1 und l sind klar verschieden.
+	  Lese-Schrift im Cockpit: Atkinson Hyperlegible (siehe data-leseschrift unten).
+	*/
+	--font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+	/* Big Shoulders erinnert an alte Kino-Schilder. Nur im Kino-Labor. */
+	--font-display: 'Big Shoulders Variable', 'Arial Narrow', sans-serif;
+	/*
+	  Syne: große Überschriften und die Wortmarke. Eine Display-Schrift mit Charakter (Bonjour Monde, Paris):
+	  breit und kantig im fetten Schnitt. Nur ab etwa 24 Pixel, immer fett, eng gesetzt.
+	*/
+	--font-plakat: 'Syne Variable', 'Syne', 'Arial Black', system-ui, sans-serif;
+
+	/* Der dunkle Saal (Kino-Labor) */
+	--color-kino-0: #070b16;
+	--color-kino-1: #0e1529;
+	--color-kino-2: #172140;
+	--color-kino-3: #2a3763;
+	--color-licht: #f4f1ea; /* 17:1 auf kino-0 */
+	--color-leise: #a9b1c6; /* 9:1 auf kino-0 */
+	--color-birne: #ffc24b;
+	--color-leinwand: #dce6ff;
+	--color-rot: #ff6b81;
+	--color-mint: #3dd68c;
+
+	/* Helle Flächen im Labor (Ticket, Werkzeugleiste) */
+	--color-nacht: #142038;
+	--color-nacht-hell: #22335a;
+	--color-samt: #c2263f;
+	--color-samt-dunkel: #96172d;
+	--color-leit: #ffd21f; /* Gelb wie das Blindenleitsystem am Boden */
+	--color-tinte: #161a22;
+	--color-nebel: #566072;
+	--color-saal: #eef1f6;
+	--color-linie: #c3cad6;
+	--color-gruen: #1d6b40;
+
+	/* Die Farben der Hauptseite: Tinte und Licht (UI UX Pro Max: "Premium black + gold") */
+	--color-ultra: #1c1917; /* Tinte (Primärfarbe). Papier darauf 16.7:1 */
+	--color-ultra-tief: #0c0a09;
+	--color-signal: #f2c14e; /* Licht-Gold: Fokus-Ring und Akzent auf dunklem Grund. Auf Tinte 11.8:1 */
+	--color-tusche: #0c0a09; /* tiefe Tinte, warm */
+	--color-papier: #fafaf9;
+	--color-gold-tief: #6e4604; /* Gold als Text auf Papier: 7.9:1 */
+	--color-goldfeld: #edbd4e;
+
+	/*
+	  Rollen-Farben. Jeder Abschnitt (.feld-...) setzt sie neu.
+	  So passen Karten, Tasten und Fokus automatisch zu ihrem Hintergrund.
+	  Die Werte hier sind "Papier" (weißer Grund).
+	*/
+	--color-grund: #fafaf9;
+	--color-flaeche: #f1efec;
+	--color-text: #0c0a09; /* 18.9:1 */
+	--color-text-leise: #44403c; /* 9.8:1 */
+	--color-akzent: #1c1917; /* 16.7:1 */
+	--color-auf-akzent: #fafaf9;
+	--color-akzent-zart: rgb(28 25 23 / 0.07);
+	--color-erfolg: #14532d; /* 8.7:1 */
+	--color-warnung: #991b1b; /* 8:1 */
+	--color-rand: rgb(12 10 9 / 0.12); /* feine 1px-Linien, nur Deko */
+	--color-rand-stark: #78716c; /* Rand von Bedienelementen: 4.6:1 (WCAG 1.4.11 will 3:1) */
+	--color-fokus: #f2c14e;
+	--color-titel: inherit;
+	--color-goldtext: #6e4604; /* Gold, das auf diesem Feld auch als Text taugt */
+	--color-schein: 242 193 78; /* Farbe vom Lichtkegel (RGB) */
+	--color-raster: rgb(12 10 9 / 0.06); /* die feinen Spalten-Linien (Editorial-Raster) */
+
+	/*
+	  Klare Kanten (UI UX Pro Max: "sharp corners, visible grid, large blocks").
+	  Kreise (Logo, Braille-Punkte, Ring) bleiben rund. Alle anderen Rundungen laufen über diese Werte.
+	*/
+	--radius-s: 0;
+	--radius-m: 0;
+	--radius-l: 0;
+	--radius-pille: 0;
+	--schatten-1: 0 1px 2px rgb(12 10 9 / 0.06), 0 12px 32px -16px rgb(12 10 9 / 0.24);
+	--schatten-2: 0 2px 4px rgb(12 10 9 / 0.08), 0 34px 64px -28px rgb(12 10 9 / 0.42);
+	/* Federnde Bewegung: kurzer Überschwinger, dann Ruhe */
+	--feder: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--sanft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+	html {
+		scroll-padding-top: 1.5rem;
+		color-scheme: dark;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	body {
+		background: var(--color-kino-0);
+		color: var(--color-licht);
+		font-family: var(--font-sans);
+		line-height: 1.55;
+		/* Lange deutsche Wörter (Induktionsschleife) brechen um, statt aus dem Bild zu laufen. */
+		overflow-wrap: break-word;
+	}
+
+	::selection {
+		background: #f2c14e;
+		color: #0c0a09;
+	}
+
+	/*
+	  Zeiger (Maus-Cursor) für die ganze Seite. Tailwind 4 gibt Tasten keinen Hand-Zeiger mehr,
+	  darum steht hier jede Art von klickbarem Element. Es liegt in @layer base: Ein Baustein darf
+	  einen eigenen Zeiger setzen (zum Beispiel ew-resize am Vorher-Nachher-Regler).
+	  1. Hand: alles, was man klicken oder wählen kann
+	  2. Text-Strich: Felder, in die man schreibt
+	  3. "Nicht erlaubt": gesperrte Elemente (ganz unten in dieser Datei, gewinnt immer)
+	*/
+	:where(
+		a[href],
+		area[href],
+		button,
+		summary,
+		select,
+		label[for],
+		label:has(input, select),
+		[role='button'],
+		[role='link'],
+		[role='tab'],
+		[role='switch'],
+		[role='checkbox'],
+		[role='radio'],
+		[role='menuitem'],
+		[role='menuitemcheckbox'],
+		[role='menuitemradio'],
+		[role='option'],
+		[role='slider'],
+		[data-klickbar],
+		input:is(
+			[type='checkbox'],
+			[type='radio'],
+			[type='range'],
+			[type='color'],
+			[type='file'],
+			[type='submit'],
+			[type='button'],
+			[type='reset'],
+			[type='image']
+		)
+	) {
+		cursor: pointer;
+	}
+	:where(
+		input:not([type]),
+		input:is(
+			[type='text'],
+			[type='email'],
+			[type='search'],
+			[type='tel'],
+			[type='url'],
+			[type='password'],
+			[type='number']
+		),
+		textarea,
+		[contenteditable='true'],
+		[contenteditable=''],
+		[role='textbox']
+	) {
+		cursor: text;
+	}
+	/* Das Datei-Feld: Auch die eingebaute Taste zeigt die Hand */
+	::file-selector-button {
+		cursor: pointer;
+	}
+
+	/*
+	  Feiner Satz: Absätze ohne einsame Wörter in der letzten Zeile (pretty),
+	  kurze Überschriften gleichmäßig auf die Zeilen verteilt (balance).
+	*/
+	:where(p, li, dd, figcaption, blockquote) {
+		text-wrap: pretty;
+	}
+	:where(h3, h4, h5, summary, legend) {
+		text-wrap: balance;
+	}
+
+	/* Fokus im Kino-Labor: gelb außen, dunkel innen (WCAG 2.4.7 und 2.4.13) */
+	:focus-visible {
+		outline: 4px solid var(--color-leit);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px var(--color-kino-0);
+	}
+}
+
+/*
+  View Transition nur beim Wechsel zwischen zwei Seiten (Startseite, Vorher, Nachher): Die alte Seite
+  steigt leicht nach oben weg, die neue kommt von unten. Nur transform und opacity.
+  Sprache und Einstellungen wechseln OHNE Überblenden: sofort und ruhig (einstellungen.svelte.js).
+  Bei reduzierter Bewegung oder "Animationen aus" startet JavaScript gar keinen Übergang.
+*/
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-old(root) {
+		animation: seite-weg 0.32s cubic-bezier(0.4, 0, 1, 1) both;
+	}
+	::view-transition-new(root) {
+		animation: seite-her 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+}
+@keyframes seite-weg {
+	to {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+}
+@keyframes seite-her {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+
+/*
+  Ruhiger Wechsel einer Einstellung (Cockpit, Tastenkürzel): Für zwei Bilder laufen keine Farb-Übergänge.
+  So springen alle Farben gleichzeitig um, nichts hinkt hinterher und nichts blitzt.
+  Bewegungen (transform, opacity) laufen weiter, zum Beispiel der Knopf im Schalter.
+*/
+html.ohne-farbwechsel *,
+html.ohne-farbwechsel *::before,
+html.ohne-farbwechsel *::after {
+	transition-property: transform, opacity !important;
+}
+
+/* Lichtkegel in dunklen Feldern und auf Kacheln (bewegung.js). Liegt über dem Feld und unter dem Text. Nur Deko. */
+article.kachel,
+[data-licht] {
+	isolation: isolate;
+}
+.lichtschicht {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.lichtkegel {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 46rem;
+	height: 46rem;
+	margin: -23rem 0 0 -23rem;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgb(var(--color-schein) / 0.17) 0%,
+		rgb(var(--color-schein) / 0.06) 36%,
+		transparent 66%
+	);
+	opacity: 0;
+	transition:
+		opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+		transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lichtkegel.an {
+	opacity: 1;
+}
+html:is([data-bewegung='aus'], [data-kontrast='hoch']) .lichtschicht,
+html:is([data-bewegung='aus'], [data-kontrast='hoch']) .licht-welle {
+	display: none;
+}
+@media (forced-colors: active), (prefers-reduced-motion: reduce) {
+	.lichtschicht,
+	.licht-welle {
+		display: none;
+	}
+}
+
+/*
+  ===== Farbfelder der Hauptseite =====
+  Vier Felder, wie große Blöcke in einem Magazin:
+  Papier (hell), Gold (Licht als Fläche), Stein (warmes Dunkel) und Tinte (tiefes Dunkel).
+  Die Klassennamen sind älter als das neue Design: .feld-gelb ist das Goldfeld, .feld-blau ist Stein.
+*/
+.feld-papier,
+.feld-blau,
+.feld-tusche,
+.feld-gelb {
+	/* Eigener Stapel: Schatten von Tasten und der Lichtkegel liegen über dem Feld, unter dem Text */
+	isolation: isolate;
+	background-color: var(--color-grund);
+	color: var(--color-text);
+	/* Das Editorial-Raster: vier feine Spalten-Linien über die ganze Breite. Nur Deko. */
+	background-image: repeating-linear-gradient(
+		to right,
+		transparent 0 calc(25% - 1px),
+		var(--color-raster) calc(25% - 1px) 25%
+	);
+}
+.feld-papier {
+	--color-grund: #fafaf9;
+	--color-flaeche: #f1efec;
+	--color-text: #0c0a09; /* 18.9:1 */
+	--color-text-leise: #44403c; /* 9.8:1 */
+	--color-akzent: #1c1917; /* 16.7:1 */
+	--color-auf-akzent: #fafaf9;
+	--color-akzent-zart: rgb(28 25 23 / 0.07);
+	--color-erfolg: #14532d; /* 8.7:1 */
+	--color-warnung: #991b1b; /* 8:1 */
+	--color-rand: rgb(12 10 9 / 0.12);
+	--color-rand-stark: #78716c; /* 4.6:1 */
+	--color-fokus: #f2c14e;
+	--color-goldtext: #6e4604; /* 7.9:1 */
+	--color-raster: rgb(12 10 9 / 0.06);
+	color-scheme: light;
+}
+.feld-gelb {
+	--color-grund: #edbd4e;
+	--color-flaeche: #f6d88a;
+	--color-text: #0c0a09; /* 11.3:1 */
+	--color-text-leise: #2e2820; /* 8.3:1 */
+	--color-akzent: #0c0a09;
+	--color-auf-akzent: #f2c14e; /* 11.8:1 */
+	--color-akzent-zart: rgb(12 10 9 / 0.08);
+	--color-erfolg: #0f3d22; /* 7:1 */
+	--color-warnung: #5c1010; /* 8:1 */
+	--color-rand: rgb(12 10 9 / 0.22);
+	--color-rand-stark: #5e4b1f; /* 4.8:1 */
+	--color-fokus: #0c0a09; /* Ein goldener Ring auf Gold wäre unsichtbar */
+	--color-goldtext: #0c0a09;
+	--color-raster: rgb(12 10 9 / 0.08);
+	color-scheme: light;
+}
+.feld-blau {
+	--color-grund: #292524;
+	--color-flaeche: #34302d;
+	--color-text: #fafaf9; /* 14.5:1 */
+	--color-text-leise: #d6d3d1; /* 10.2:1 */
+	--color-akzent: #f2c14e; /* 9:1 */
+	--color-auf-akzent: #0c0a09;
+	--color-akzent-zart: rgb(242 193 78 / 0.12);
+	--color-erfolg: #86efac;
+	--color-warnung: #fca5a5;
+	--color-rand: rgb(255 255 255 / 0.14);
+	--color-rand-stark: #a8a29e; /* 6:1 */
+	--color-fokus: #f2c14e;
+	--color-goldtext: #f2c14e;
+	--color-raster: rgb(255 255 255 / 0.05);
+	color-scheme: dark;
+}
+.feld-tusche {
+	--color-grund: #0c0a09;
+	--color-flaeche: #1c1917;
+	--color-text: #fafaf9; /* 18.9:1 */
+	--color-text-leise: #d6d3d1; /* 13.3:1 */
+	--color-akzent: #f2c14e; /* 11.8:1 */
+	--color-auf-akzent: #0c0a09;
+	--color-akzent-zart: rgb(242 193 78 / 0.1);
+	--color-erfolg: #86efac;
+	--color-warnung: #fca5a5;
+	--color-rand: rgb(255 255 255 / 0.12);
+	--color-rand-stark: #8f8781; /* 5.6:1 */
+	--color-fokus: #f2c14e;
+	--color-goldtext: #f2c14e;
+	--color-raster: rgb(255 255 255 / 0.045);
+	color-scheme: dark;
+}
+
+/*
+  ===== Dunkles Farbschema =====
+  Wird über data-schema="dunkel" auf <html> gesetzt (Cockpit: System, Hell, Dunkel).
+  Alle Textfarben haben auch hier mindestens 7:1. Das Gold wird von der Fläche zum Licht:
+  Ganze goldene Flächen wären im Dunkeln grell, darum werden sie dunkel mit goldenen Überschriften.
+*/
+html[data-schema='dunkel'] {
+	color-scheme: dark;
+}
+html[data-schema='dunkel'] body:has(.zugang) {
+	background: #0c0a09;
+}
+html[data-schema='dunkel'] .feld-papier {
+	--color-grund: #141110;
+	--color-flaeche: #1f1b19;
+	--color-text: #f5f5f4; /* 17.2:1 */
+	--color-text-leise: #d6d3d1; /* 12.6:1 */
+	--color-akzent: #f2c14e; /* 11.2:1 */
+	--color-auf-akzent: #0c0a09;
+	--color-akzent-zart: rgb(242 193 78 / 0.12);
+	--color-erfolg: #86efac;
+	--color-warnung: #fca5a5;
+	--color-rand: rgb(255 255 255 / 0.1);
+	--color-rand-stark: #8f8781;
+	--color-fokus: #f2c14e;
+	--color-goldtext: #f2c14e;
+	--color-raster: rgb(255 255 255 / 0.045);
+	color-scheme: dark;
+}
+html[data-schema='dunkel'] .feld-blau {
+	--color-grund: #1c1917;
+	--color-flaeche: #262220;
+}
+html[data-schema='dunkel'] .feld-tusche {
+	--color-grund: #080706;
+	--color-flaeche: #141110;
+}
+html[data-schema='dunkel'] .feld-gelb {
+	--color-grund: #1f1a0f;
+	--color-flaeche: #2a2315;
+	--color-text: #fafaf9; /* 16.6:1 */
+	--color-text-leise: #e7e0cf; /* 13.2:1 */
+	--color-akzent: #f2c14e; /* 10.3:1 */
+	--color-auf-akzent: #0c0a09;
+	--color-akzent-zart: rgb(242 193 78 / 0.12);
+	--color-erfolg: #86efac;
+	--color-warnung: #fca5a5;
+	--color-rand: rgb(242 193 78 / 0.22);
+	--color-rand-stark: #9c8a5c; /* 5.1:1 */
+	--color-fokus: #f2c14e;
+	--color-goldtext: #f2c14e;
+	--color-titel: #f2c14e;
+	--color-raster: rgb(242 193 78 / 0.06);
+	color-scheme: dark;
+}
+html[data-schema='dunkel'] {
+	--schatten-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.6);
+	--schatten-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 30px 60px -24px rgb(0 0 0 / 0.75);
+}
+
+/*
+  Der Fokus-Ring der Hauptseite: innen eine Linie in Textfarbe, außen ein breiter Ring in Licht-Gold.
+  Die innere Linie hat auf jedem Feld mindestens 7:1 Kontrast (WCAG 2.4.13 Fokus-Darstellung).
+*/
+.zugang :focus-visible {
+	outline: 4px solid var(--color-fokus);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--color-text);
+}
+
+/* ===== Barrierefreiheits-Cockpit: Es setzt data-Attribute auf <html>. Das gilt auf allen Seiten. ===== */
+
+/* 1. Animationen pausieren: Alles steht sofort still (WCAG 2.2.2 und 2.3.3). */
+html[data-bewegung='aus'] *,
+html[data-bewegung='aus'] *::before,
+html[data-bewegung='aus'] *::after {
+	animation-duration: 0.001ms !important;
+	animation-delay: 0s !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.001ms !important;
+	transition-delay: 0s !important;
+	scroll-behavior: auto !important;
+}
+
+/* 2. Hoher Kontrast: Schwarz, Weiß und Gelb. Gilt für die Hauptseite und für das Kino. */
+html[data-kontrast='hoch'],
+html[data-kontrast='hoch'] :is(.feld-papier, .feld-blau, .feld-tusche, .feld-gelb) {
+	--color-grund: #000000;
+	--color-flaeche: #000000;
+	--color-text: #ffffff;
+	--color-text-leise: #ffffff;
+	--color-akzent: #ffe600;
+	--color-auf-akzent: #000000;
+	--color-akzent-zart: #000000;
+	--color-erfolg: #7dffb3;
+	--color-warnung: #ff9b9b;
+	--color-rand: #ffffff;
+	--color-rand-stark: #ffffff;
+	--color-fokus: #ffe600;
+	--color-titel: #ffffff;
+	--color-ultra: #000000;
+	--color-signal: #ffe600;
+	--color-tusche: #000000;
+	--color-goldtext: #ffe600;
+	--color-raster: transparent;
+	/* Kino */
+	--color-kino-0: #000000;
+	--color-kino-1: #000000;
+	--color-kino-2: #000000;
+	--color-kino-3: #ffffff;
+	--color-licht: #ffffff;
+	--color-leise: #ffffff;
+	--color-birne: #ffe600;
+	--color-leinwand: #ffffff;
+	color-scheme: dark;
+}
+html[data-kontrast='hoch'] :is(.glas, .karte, .rahmen-karte) {
+	backdrop-filter: none !important;
+	box-shadow: none !important;
+	border: 2px solid #ffffff !important;
+}
+html[data-kontrast='hoch'] .glas {
+	background: #000000 !important;
+}
+html[data-kontrast='hoch'] .deko {
+	display: none !important;
+}
+html[data-kontrast='hoch'] :is(.feld-papier, .feld-blau, .feld-tusche, .feld-gelb) {
+	background-image: none;
+}
+html[data-kontrast='hoch'] a {
+	text-decoration: underline;
+}
+
+/* 3. Schriftgröße: Alles ist in rem gebaut, darum wächst die ganze Seite mit. */
+html[data-schrift='115'] {
+	font-size: 115%;
+}
+html[data-schrift='130'] {
+	font-size: 130%;
+}
+html[data-schrift='150'] {
+	font-size: 150%;
+}
+
+/*
+  6. Farbsehen ausprobieren: Filter auf <html>. Beim Wurzel-Element verändert ein Filter
+  nicht die Lage von fixierten Elementen (Kopf, Leisten bleiben, wo sie sind).
+*/
+html[data-farbsicht='protan'] {
+	filter: url(#cockpit-protan);
+}
+html[data-farbsicht='deutan'] {
+	filter: url(#cockpit-deutan);
+}
+html[data-farbsicht='tritan'] {
+	filter: url(#cockpit-tritan);
+}
+html[data-farbsicht='achromat'] {
+	filter: url(#cockpit-achromat);
+}
+
+/* 7. Vorlesen: Der Absatz, der gerade gelesen wird. Rahmen UND Fläche, nicht nur Farbe. */
+.wird-vorgelesen {
+	border-radius: var(--radius-s);
+	outline: 3px solid var(--color-fokus, #ffe500);
+	outline-offset: 6px;
+	background-color: color-mix(in srgb, var(--color-fokus, #ffe500) 16%, transparent);
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-fokus, #ffe500) 16%, transparent);
+}
+
+/* 4. Mehr Abstand: Buchstaben und Wörter, genau die Werte aus WCAG 1.4.12 (Textabstand). */
+html[data-abstand='weit'] body {
+	letter-spacing: 0.12em !important;
+	word-spacing: 0.16em !important;
+}
+html[data-abstand='weit'] :is(p, li, dd) {
+	margin-bottom: 0.6em;
+}
+html[data-abstand='weit'] :is(h1, h2, h3) {
+	letter-spacing: 0.02em !important;
+}
+
+/* 4b. Zeilenabstand: weit = 1,8 (über dem Wert 1,5 aus WCAG 1.4.12), sehr weit = 2,2 */
+html[data-zeilen='weit'] body,
+html[data-zeilen='weit'] :is(p, li, dd, dt, label, td, th, blockquote, figcaption) {
+	line-height: 1.8 !important;
+}
+html[data-zeilen='sehr-weit'] body,
+html[data-zeilen='sehr-weit'] :is(p, li, dd, dt, label, td, th, blockquote, figcaption) {
+	line-height: 2.2 !important;
+}
+html:is([data-zeilen='weit'], [data-zeilen='sehr-weit']) :is(h1, h2, h3) {
+	line-height: 1.25 !important;
+}
+
+/*
+  4c. Legasthenie-Schrift: OpenDyslexic. Die Buchstaben sind unten schwerer und unterscheiden sich mehr.
+  Die Studien dazu sind gemischt. Manchen hilft es, darum ist es nur eine Wahl.
+*/
+html[data-legasthenie='an'] body,
+html[data-legasthenie='an']
+	:is(
+		h1,
+		h2,
+		h3,
+		h4,
+		p,
+		li,
+		dd,
+		dt,
+		a,
+		button,
+		label,
+		input,
+		select,
+		textarea,
+		summary,
+		legend,
+		td,
+		th,
+		blockquote,
+		figcaption,
+		kbd,
+		.plakat
+	) {
+	font-family: 'OpenDyslexic', var(--font-sans) !important;
+	font-stretch: normal !important;
+	font-style: normal !important;
+}
+html[data-legasthenie='an'] :is(h1, h2, h3, .plakat) {
+	letter-spacing: 0 !important;
+}
+
+/*
+  4d. Fokus-Modus: keine Deko, nur der Abschnitt in der Mitte vom Bildschirm ist hell.
+  Welcher Abschnitt das ist, setzt FokusModus.svelte (.im-fokus). Bekommt ein Element
+  in einem dunklen Abschnitt den Tastatur-Fokus, wird dieser Abschnitt sofort hell.
+*/
+html[data-fokus='an'] .deko {
+	display: none !important;
+}
+html[data-fokus='an'] main > :not(.im-fokus) {
+	opacity: 0.32;
+	filter: saturate(0.4);
+	transition:
+		opacity 0.35s,
+		filter 0.35s;
+}
+html[data-fokus='an'] main > .im-fokus {
+	transition:
+		opacity 0.35s,
+		filter 0.35s;
+}
+
+/* 5. Fokus und Links hervorheben */
+html[data-hervorheben='an'] a {
+	text-decoration: underline !important;
+	text-decoration-thickness: 3px !important;
+	text-underline-offset: 4px !important;
+}
+html[data-hervorheben='an'] :focus-visible {
+	outline: 6px solid var(--color-signal, #ffe500) !important;
+	outline-offset: 4px !important;
+	box-shadow:
+		0 0 0 4px #000000,
+		0 0 0 14px var(--color-signal, #ffe500) !important;
+}
+
+/* ===== Bausteine der Hauptseite ===== */
+.zugang {
+	line-height: 1.6;
+}
+
+/*
+  Große Überschriften: Syne fett, eng gesetzt wie auf einem Plakat. Syne läuft breit,
+  darum ist die Größe kleiner als bei einer schmalen Schrift und der Abstand enger.
+*/
+.plakat {
+	font-family: var(--font-plakat);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	line-height: 0.95;
+	font-variant-numeric: lining-nums;
+}
+.plakat,
+.abschnitt-titel {
+	/* Lange Wörter brechen um, statt aus dem Bild zu laufen (400 % Zoom, große Schrift) */
+	overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+	.plakat,
+	.abschnitt-titel {
+		hyphens: auto;
+	}
+}
+.abschnitt-titel {
+	color: var(--color-titel);
+	font-family: var(--font-plakat);
+	font-weight: 700;
+	font-size: clamp(2.5rem, 6.2vw, 5.6rem);
+	letter-spacing: -0.04em;
+	line-height: 1.02;
+	text-wrap: balance;
+	font-variant-numeric: lining-nums;
+}
+.vorspann {
+	margin-top: 1.6rem;
+	max-width: 56ch;
+	font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+	font-weight: 450;
+	line-height: 1.6;
+	letter-spacing: -0.005em;
+	color: var(--color-text-leise);
+}
+
+/*
+  Lese-Schrift (Cockpit): Atkinson Hyperlegible vom Braille Institute, für Menschen mit Sehschwäche gemacht.
+  Jedes Zeichen sieht anders aus (I, l und 1; O und 0). Gilt für Text, Überschriften und Code.
+  Die Legasthenie-Schrift (OpenDyslexic, weiter oben) geht vor, wenn beide an sind.
+*/
+html[data-leseschrift='an'] {
+	--font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+	--font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+	--font-plakat: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+}
+html[data-leseschrift='an'] :is(.plakat, .abschnitt-titel, .wortmarke) {
+	letter-spacing: -0.01em;
+}
+
+/*
+  Der Licht-Punkt: Der Schlusspunkt jeder großen Überschrift leuchtet in Gold. Das ist der Punkt aus "Punkto".
+  Die Farbe (--color-goldtext) hat auf jedem Feld mindestens 7:1. Dahinter liegt ein weicher Schein (nur Deko):
+  Er glimmt einmal auf, wenn die Überschrift ankommt, und bleibt dann ganz leise. Nur opacity und transform.
+*/
+.lichtpunkt {
+	position: relative;
+	color: var(--color-goldtext);
+}
+.lichtpunkt::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	left: 50%;
+	bottom: 0.06em;
+	width: 0.8em;
+	height: 0.8em;
+	margin-left: -0.4em;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgb(var(--color-schein) / 0.62), transparent 68%);
+	opacity: 0;
+	pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.maske.offen .lichtpunkt::after {
+		animation: glimmen 1.6s 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+	.bewegt:not(.wieder) .lichtpunkt::after {
+		animation: glimmen 1.6s 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+}
+@keyframes glimmen {
+	0% {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+	35% {
+		opacity: 1;
+		transform: scale(1.6);
+	}
+	100% {
+		opacity: 0.4;
+		transform: scale(1);
+	}
+}
+html:is([data-kontrast='hoch'], [data-fokus='an']) .lichtpunkt::after {
+	display: none;
+}
+@media (forced-colors: active) {
+	.lichtpunkt::after {
+		display: none;
+	}
+}
+
+/* Header: leicht durchsichtig, damit man beim Scrollen die Farbfelder darunter ahnt */
+.glas {
+	background: color-mix(in srgb, var(--color-grund) 90%, transparent);
+	backdrop-filter: blur(20px) saturate(1.5);
+	-webkit-backdrop-filter: blur(20px) saturate(1.5);
+	border: 1px solid var(--color-rand);
+	box-shadow: var(--schatten-1);
+}
+/* Karten: feiner 1px-Rand, sanfte Tiefe. Gleiche Rundung überall. */
+.karte {
+	isolation: isolate;
+	background: var(--color-flaeche);
+	border: 1px solid var(--color-rand);
+	border-radius: var(--radius-l);
+	box-shadow: var(--schatten-1);
+}
+
+/*
+  Tasten: klare Kanten, dicker Rand. "voll" ist die wichtigste Taste im Abschnitt.
+  Beim Zeigen hebt sich die Taste ab und wirft einen harten Schatten (wie eine echte Taste).
+  Beim Drücken sinkt sie ein. Alles nur mit transform und opacity (Grafikkarte):
+  - Die Taste selbst ist durchsichtig und isoliert (eigener Stapel).
+  - ::after ist die Fläche mit Rand, ::before der Schatten dahinter.
+  - Beim Zeigen geht die Taste 4 Pixel hoch und nach links, der Schatten gleich weit zurück: Er bleibt stehen.
+*/
+.taste {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	min-height: 3.5rem;
+	padding: 0.9rem 1.8rem;
+	border-radius: var(--radius-pille);
+	/* Platz für den Rand. Gezeichnet wird er von der Fläche (::after). */
+	border: 2px solid transparent;
+	background: transparent;
+	color: var(--color-text);
+	font-size: 1.08rem;
+	font-weight: 800;
+	letter-spacing: 0.005em;
+	cursor: pointer;
+	transition: transform 0.35s var(--feder);
+	--taste-flaeche: var(--color-grund);
+	--taste-rand: var(--color-text);
+}
+.taste::after,
+.taste::before {
+	content: '';
+	position: absolute;
+	inset: -2px;
+	border-radius: inherit;
+	pointer-events: none;
+}
+/* Die Fläche mit dem Rand (mindestens 3:1 zum Hintergrund, WCAG 1.4.11) */
+.taste::after {
+	z-index: -1;
+	border: 2px solid var(--taste-rand);
+	background: var(--taste-flaeche);
+}
+/* Der harte Schatten: nur beim Zeigen sichtbar */
+.taste::before {
+	z-index: -2;
+	background: var(--color-text);
+	opacity: 0;
+	transition:
+		transform 0.35s var(--feder),
+		opacity 0.2s;
+}
+.taste:hover {
+	transform: translate(-4px, -4px);
+}
+.taste:hover::before {
+	opacity: 1;
+	transform: translate(4px, 4px);
+}
+.taste:active {
+	transform: translate(0, 0);
+}
+.taste:active::before {
+	transform: none;
+}
+.taste.voll {
+	color: var(--color-auf-akzent);
+	--taste-flaeche: var(--color-akzent);
+	--taste-rand: var(--color-akzent);
+}
+.taste.voll:hover {
+	--taste-rand: var(--color-text);
+}
+.taste:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+}
+.taste:disabled::before {
+	display: none;
+}
+.taste:disabled:hover {
+	transform: none;
+}
+.taste.voll:disabled:hover {
+	--taste-rand: var(--color-akzent);
+}
+@media (forced-colors: active) {
+	.taste {
+		border-color: ButtonText;
+	}
+	.taste::after,
+	.taste::before {
+		display: none;
+	}
+}
+
+/* Lichtschiene unter Tabs (bewegung.js, lichtschiene). Nur Deko, nur transform. */
+.lichtschiene {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1px;
+	height: 4px;
+	background: var(--color-fokus);
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+.lichtschiene.bereit {
+	transition: transform 0.5s var(--sanft);
+}
+@media (prefers-reduced-motion: reduce) {
+	.lichtschiene.bereit {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.lichtschiene {
+		display: none;
+	}
+}
+
+/* Licht-Welle beim Drücken einer Taste (bewegung.js, welle). Nur Deko. */
+.licht-welle {
+	position: fixed;
+	z-index: 200;
+	width: 3rem;
+	height: 3rem;
+	margin: -1.5rem 0 0 -1.5rem;
+	border-radius: 50%;
+	border: 2px solid rgb(var(--color-schein) / 0.9);
+	box-shadow: 0 0 24px rgb(var(--color-schein) / 0.45);
+	pointer-events: none;
+}
+
+/*
+  Überschriften steigen auf und werden scharf: von unten, durchsichtig und leicht kleiner,
+  bis sie ruhig an ihrem Platz stehen. Nur transform und opacity (Grafikkarte, 60 FPS).
+  Ohne Bewegung oder ohne JavaScript ist alles sofort da.
+*/
+.maske {
+	opacity: 0;
+	transform: translateY(0.45em) scale(0.985);
+	transform-origin: left bottom;
+	transition:
+		opacity 0.9s var(--sanft),
+		transform 1.1s var(--sanft);
+}
+.maske.offen {
+	opacity: 1;
+	transform: none;
+}
+html[data-bewegung='aus'] .maske {
+	opacity: 1;
+	transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.maske {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/*
+  Blöcke wie Seiten in einem Magazin: Jeder Abschnitt schiebt sich beim Scrollen leicht über den vorherigen
+  (CSS Scroll-Driven Animation, läuft auf der Grafikkarte). Oben eine feine Linie in Licht-Gold.
+  Browser ohne diese Technik zeigen den Abschnitt einfach still.
+*/
+.bogen {
+	position: relative;
+	margin-top: -3rem;
+	box-shadow:
+		0 -1px 0 rgb(var(--color-schein) / 0.35),
+		0 -30px 60px -34px rgb(0 0 0 / 0.55);
+}
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.bogen {
+			animation: hochgleiten linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 55%;
+		}
+	}
+}
+/* Höchstens so weit wie die Überlappung (3rem): So entsteht nie eine Lücke zwischen den Blöcken. */
+@keyframes hochgleiten {
+	from {
+		transform: translateY(3rem);
+	}
+	to {
+		transform: none;
+	}
+}
+html[data-bewegung='aus'] .bogen {
+	animation: none !important;
+}
+html[data-kontrast='hoch'] .bogen {
+	border-top: 2px solid #ffffff;
+	box-shadow: none;
+}
+
+/* Braille-Muster: kleine Punkte im 2-mal-3-Raster, wie eine Zelle der Blindenschrift. Nur Deko. */
+.braille-muster {
+	background-image: radial-gradient(
+		circle,
+		rgb(var(--color-schein) / 0.22) 1.6px,
+		transparent 2.2px
+	);
+	background-size: 14px 14px;
+	mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+/*
+  Windows-Kontrastdesign (forced-colors): Der Browser setzt eigene Farben.
+  Halbtransparente Flächen würden durchsichtig. Darum feste Flächen in Systemfarben.
+*/
+@media (forced-colors: active) {
+	.glas,
+	.karte,
+	.rahmen-karte {
+		background: Canvas;
+		border: 2px solid CanvasText;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+	.zugang :focus-visible {
+		outline: 4px solid Highlight;
+		box-shadow: none;
+	}
+	/* Gewählte Zustände: Systemfarbe statt eigener Hintergrundfarbe, sonst sieht man sie nicht */
+	.zugang [role='tab'][aria-selected='true'],
+	.zugang label:has(input[type='radio']:checked),
+	.groesse:has(input:checked) {
+		forced-color-adjust: none;
+		background: Highlight;
+		border-color: Highlight;
+		color: HighlightText;
+	}
+	.zugang .schritt.aktiv > div {
+		outline: 6px solid Highlight;
+	}
+}
+
+/* Drucken: alles zeigen, was sonst erst beim Scrollen kommt */
+@media print {
+	.maske {
+		clip-path: none !important;
+		transform: none !important;
+	}
+	.deko {
+		display: none !important;
+	}
+}
+
+/*
+  Gestaffelter Auftritt (bewegung.js: gestaffelt). Nur mit erlaubter Bewegung.
+  Ohne Bewegung, im Cockpit "Animationen aus" und beim Drucken ist alles sofort sichtbar.
+*/
+@media (prefers-reduced-motion: no-preference) {
+	.staffel {
+		opacity: 0;
+		transform: translateY(1.25rem);
+		transition:
+			opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--staffel, 0ms),
+			transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--staffel, 0ms);
+	}
+	.staffel.da {
+		opacity: 1;
+		transform: none;
+	}
+}
+html[data-bewegung='aus'] .staffel {
+	opacity: 1 !important;
+	transform: none !important;
+}
+@media print {
+	.staffel {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
+
+/*
+  Gesperrt heißt gesperrt: "Nicht erlaubt"-Zeiger auf allem, was man gerade nicht bedienen kann.
+  Steht ganz unten und mit !important, damit kein Baustein-Zeiger (pointer) gewinnt.
+  Auch die Teile in der gesperrten Taste (Symbol, Text) zeigen ihn.
+*/
+:is(button, input, select, textarea, summary, a, [role]):is(:disabled, [aria-disabled='true']),
+:is(button, [role]):is(:disabled, [aria-disabled='true']) *,
+fieldset:disabled :is(input, select, textarea, button, label),
+label:has(> input:disabled, > select:disabled, > textarea:disabled) {
+	cursor: not-allowed !important;
+}
