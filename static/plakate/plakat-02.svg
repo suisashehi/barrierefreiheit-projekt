@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="abend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c0d1f"/>
+      <stop offset="0.6" stop-color="#b8392b"/>
+      <stop offset="1" stop-color="#e3874a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#abend)"/>
+  <circle cx="200" cy="200" r="92" fill="#f7dfb8"/>
+  <circle cx="200" cy="200" r="92" fill="none" stroke="#f7dfb8" stroke-width="18" opacity="0.18"/>
+  <path d="M0 470 Q120 360 200 372 Q300 384 400 440 V600 H0Z" fill="#3a0f17"/>
+  <path d="M70 410 V330 h18 v-14 h14 v14 h16 v-14 h14 v14 h16 v-14 h14 v14 h18 V300 h22 v-16 h14 v16 h14 v-16 h14 v16 h22 v80 h22 v-24 h14 v12 h14 v-12 h14 v12 h14 v-12 h14 v24 h20 V420 Z" fill="#26080e"/>
+  <rect x="222" y="318" width="10" height="20" rx="5" fill="#f2b356"/>
+  <path d="M0 520 Q200 470 400 520 V600 H0Z" fill="#1d060b"/>
+  <g stroke="#26080e" stroke-width="3" stroke-linecap="round">
+    <path d="M150 300 l-6 -10"/><path d="M262 286 l8 -12"/>
+  </g>
+</svg>

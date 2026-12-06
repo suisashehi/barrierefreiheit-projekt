@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- lang kommt aus hooks.server.js: de, en, sq oder fr. Der Screenreader spricht dann richtig aus (WCAG 3.1.1). -->
+<html lang="%sprache%">
+	<head>
+		<meta charset="utf-8" />
+		<!-- Kein maximum-scale und kein user-scalable=no: Zoomen muss immer möglich sein (WCAG 1.4.4). -->
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Neue Meta-Angabe: Die Seite übernimmt die Schriftgröße aus den Einstellungen vom Handy. -->
+		<meta name="text-scale" content="scale" />
+		<meta name="theme-color" content="#0c0a09" />
+		<!--
+		  Die Einstellungen aus dem Barrierefreiheits-Cockpit werden VOR dem ersten Zeichnen gesetzt.
+		  So blitzt die Seite nicht kurz in der falschen Schriftgröße oder im falschen Kontrast auf.
+		-->
+		<script>
+			try {
+				var e = JSON.parse(
+					localStorage.getItem('punkto-einstellungen') ||
+						localStorage.getItem('zugang-einstellungen') ||
+						'{}'
+				);
+				var d = document.documentElement.dataset;
+				var schema = e.schema || 'system';
+				if (schema === 'system') {
+					schema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+				}
+				d.schema = schema;
+				if (e.farbsicht && e.farbsicht !== 'aus') d.farbsicht = e.farbsicht;
+				if (e.bewegung === false) d.bewegung = 'aus';
+				if (e.kontrast) d.kontrast = 'hoch';
+				if (e.schrift && e.schrift !== '100') d.schrift = e.schrift;
+				if (e.abstand) d.abstand = 'weit';
+				if (e.zeilen && e.zeilen !== 'normal') d.zeilen = e.zeilen;
+				if (e.leseschrift) d.leseschrift = 'an';
+				if (e.legasthenie) d.legasthenie = 'an';
+				if (e.fokusmodus) d.fokus = 'an';
+				if (e.hervorheben) d.hervorheben = 'an';
+			} catch (fehler) {
+				// Ohne localStorage (z. B. privater Modus) bleibt einfach alles normal.
+			}
+		</script>
+		<!-- Favicon direkt im HTML: das Punkto-Zeichen (Braille-P aus Lichtpunkten, Tinte und Gold) -->
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 fill=%22none%22 stroke=%22%23f2c14e%22 stroke-width=%225%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2244%22 height=%2244%22 fill=%22%230c0a09%22/%3E%3Cg fill=%22%23f2c14e%22%3E%3Ccircle cx=%2225%22 cy=%2221%22 r=%224.8%22/%3E%3Ccircle cx=%2225%22 cy=%2232%22 r=%224.8%22/%3E%3Ccircle cx=%2225%22 cy=%2243%22 r=%224.8%22/%3E%3Ccircle cx=%2239%22 cy=%2221%22 r=%224.8%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23f2c14e%22 stroke-width=%221.4%22 opacity=%22.6%22%3E%3Ccircle cx=%2239%22 cy=%2232%22 r=%223%22/%3E%3Ccircle cx=%2239%22 cy=%2243%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E"
+		/>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

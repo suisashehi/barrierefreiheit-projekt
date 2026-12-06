@@ -1,0 +1,7 @@
+eSpeak NG (https://github.com/espeak-ng/espeak-ng), Lizenz GPL-3.0 (siehe COPYING).
+WebAssembly-Version: @echogarden/espeak-ng-emscripten 0.3.5 (https://github.com/echogarden-project/espeak-ng-emscripten).
+
+Für diese Website verkleinert: Das Datenpaket (espeak-ng.data) enthält nur die Dateien für Albanisch
+(phondata, phonindex, phontab, intonations, sq_dict, lang/ine/sq). So ist es 0,7 MB statt 24 MB.
+Die Website lädt eSpeak nur, wenn ein Gerät keine eigene albanische Stimme hat.
+eSpeak NG ist auch die Standard-Stimme im Screenreader NVDA.

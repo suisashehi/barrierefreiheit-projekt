@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 300" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2546"/>
+      <stop offset="1" stop-color="#070b16"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#r)">
+    <!-- hintere Reihe (weit weg, klein) -->
+    <g opacity=".55">
+      <rect x="40" y="96" width="92" height="80" rx="26"/><rect x="148" y="96" width="92" height="80" rx="26"/><rect x="256" y="96" width="92" height="80" rx="26"/>
+      <rect x="364" y="96" width="92" height="80" rx="26"/><rect x="472" y="96" width="92" height="80" rx="26"/><rect x="580" y="96" width="92" height="80" rx="26"/>
+      <rect x="688" y="96" width="92" height="80" rx="26"/><rect x="796" y="96" width="92" height="80" rx="26"/><rect x="904" y="96" width="92" height="80" rx="26"/>
+      <rect x="1012" y="96" width="92" height="80" rx="26"/><rect x="1296" y="96" width="92" height="80" rx="26"/><rect x="1404" y="96" width="92" height="80" rx="26"/>
+      <rect x="1512" y="96" width="92" height="80" rx="26"/><rect x="1620" y="96" width="92" height="80" rx="26"/><rect x="1728" y="96" width="92" height="80" rx="26"/>
+      <rect x="1836" y="96" width="92" height="80" rx="26"/><rect x="1944" y="96" width="92" height="80" rx="26"/><rect x="2052" y="96" width="92" height="80" rx="26"/>
+      <rect x="2160" y="96" width="92" height="80" rx="26"/><rect x="2268" y="96" width="92" height="80" rx="26"/>
+    </g>
+    <!-- mittlere Reihe -->
+    <g opacity=".8">
+      <rect x="-30" y="150" width="128" height="110" rx="34"/><rect x="114" y="150" width="128" height="110" rx="34"/><rect x="258" y="150" width="128" height="110" rx="34"/>
+      <rect x="402" y="150" width="128" height="110" rx="34"/><rect x="546" y="150" width="128" height="110" rx="34"/><rect x="690" y="150" width="128" height="110" rx="34"/>
+      <rect x="834" y="150" width="128" height="110" rx="34"/><rect x="978" y="150" width="128" height="110" rx="34"/>
+      <rect x="1294" y="150" width="128" height="110" rx="34"/><rect x="1438" y="150" width="128" height="110" rx="34"/><rect x="1582" y="150" width="128" height="110" rx="34"/>
+      <rect x="1726" y="150" width="128" height="110" rx="34"/><rect x="1870" y="150" width="128" height="110" rx="34"/><rect x="2014" y="150" width="128" height="110" rx="34"/>
+      <rect x="2158" y="150" width="128" height="110" rx="34"/><rect x="2302" y="150" width="128" height="110" rx="34"/>
+    </g>
+    <!-- vordere Reihe (nah, groß) -->
+    <rect x="-90" y="196" width="180" height="140" rx="46"/><rect x="110" y="196" width="180" height="140" rx="46"/><rect x="310" y="196" width="180" height="140" rx="46"/>
+    <rect x="510" y="196" width="180" height="140" rx="46"/><rect x="710" y="196" width="180" height="140" rx="46"/><rect x="910" y="196" width="180" height="140" rx="46"/>
+    <rect x="1310" y="196" width="180" height="140" rx="46"/><rect x="1510" y="196" width="180" height="140" rx="46"/><rect x="1710" y="196" width="180" height="140" rx="46"/>
+    <rect x="1910" y="196" width="180" height="140" rx="46"/><rect x="2110" y="196" width="180" height="140" rx="46"/><rect x="2310" y="196" width="180" height="140" rx="46"/>
+  </g>
+  <g fill="#ffc24b" opacity=".5">
+    <circle cx="1200" cy="262" r="4"/><circle cx="1200" cy="226" r="3"/><circle cx="1200" cy="196" r="2.4"/><circle cx="1200" cy="172" r="2"/>
+  </g>
+</svg>
